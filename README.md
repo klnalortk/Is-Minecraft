@@ -99,12 +99,7 @@
 
 ### 游戏内触控与操作方案
 
-- **经典 Java 操作**完整保留：原有触控按键、手势与虚拟按键布局不受影响。
-- **基岩版操作方案**（「设置 → 控制设置 → 操作方案（仿手机版 Minecraft）」中的「基岩版操作方案」开关，**默认关闭**，按需开启）：
-  - 开启后局内：单击屏幕＝立即攻击（左键、零延迟），按住＝持续破坏，滑动＝转视角，右侧「使用」按钮＝放置 / 交互，双指上下滑＝换快捷栏；
-  - 开启后会同时换上仿基岩版的键位排布（左下摇杆、右下跳跃与潜行、右侧破坏与使用）；关闭后完整还原用户原来的操作方式与键位布局，不修改原布局；
-  - 全部映射走键鼠事件，不依赖模组，所有能启动的游戏版本通用；背包、箱子等界面仍是鼠标点选；
-  - 方案内可调：单击直接攻击（默认开启，关掉后单击改为放置 / 使用、攻击改用右侧「破坏」按钮）、双击屏幕攻击（默认关闭，只有关掉单击直接攻击时才可选）、双击判定窗口（120–600ms，默认 240ms）、按住多久开始破坏（80–800ms，默认 180ms）、视角灵敏度、视角平滑等。
+- **经典 Java 操作**完整保留：原有触控按键、手势、虚拟按键布局与键位排布不受影响。
 - **控制管理 / 手柄设置**：键位布局可导入、导出、管理；独立的手柄设置页。
 
 ### 界面、主题与个性化
@@ -122,6 +117,7 @@
   - 界面缩放；
   - 主页设置（见下）。
 - **液态玻璃主题**：未装皮肤插件时默认应用——卡片、侧栏、顶栏、按钮、输入框使用玻璃表面（半透明、模糊、折射与方向性高光、边缘辉光），能透出底层背景图；保留 PCL2 的蓝色调色板与字体配色。
+- **彩色渐变字体**：复刻 Windows 端 PCL Clock 的全局文字渐变（玫红 #D61F8F → 紫 #6D3CF0 → 青蓝 #0891B2），应用内文字统一使用该渐变画刷。
 - **自定义主页**（替换启动页右侧整块内容，左边账户 / 版本面板不变）：
   - 五种模式：默认（提示条 +「你知道吗」+ 启动日志）、空白、预设、本地文件、联网；
   - 预设主页包括：「你知道吗？」、Minecraft 新闻、简单主页、每日整合包推荐、Minecraft 皮肤推荐、OpenBMCLAPI 仪表盘 Lite、PCL 主页市场、PCL 新闻速报、PCL 新功能说明书、OpenMCIM 仪表盘、杂志主页、PCL GitHub 仪表盘、Minecraft 更新摘要等；
@@ -280,14 +276,14 @@
 | `…/ui/pcl2/glass/`、`…/ui/pcl2/theme/` | 液态玻璃渲染组件与主题调色板 |
 | `…/ui/pcl2/PclExternalImport.kt` | 分享 / 用启动器打开的外部导入落点（整合包、Mod、键位等） |
 | `…/ui/pcl2/editor/` | 文本 / 配置编辑器界面（基于 sora-editor） |
-| `…/setting/AllSettings.kt` | 全部启动器设置项（含「基岩版操作方案」「自动附加性能优化 JVM 参数」「请求最高刷新率」等） |
+| `…/setting/AllSettings.kt` | 全部启动器设置项（含「自动附加性能优化 JVM 参数」「请求最高刷新率」等） |
 | `…/coroutine/` | `Task` / `TaskSystem`：统一协程任务，进度、阶段、速度均为 `StateFlow` |
 | `…/game/download/` | 下载引擎（`SegmentedDownloader`、`DownloadStats`、分段与镜像）、安装器、整合包装配等 |
 | `…/game/addons/modloader/` | 加载器安装：`fabriclike`（Fabric/Quilt）、`forgelike`（Forge/NeoForge）、`optifine`、`cleanroom`、`modlike` |
 | `…/game/renderer/`、`…/game/plugin/renderer/` | 渲染器实现与渲染器插件管理 |
 | `…/game/account/` | 微软正版、外置登录、离线账户 |
 | `…/game/plugin/` | 启动器插件识别与安装（`assets/zplugin/plugin.json`） |
-| `…/game/control/` | 触控布局、键位布局管理（`ControlManager`）、基岩版操作方案 |
+| `…/game/control/` | 触控布局、键位布局管理（`ControlManager`） |
 | `…/keepalive/` | 前台保活服务（下载 / 任务进度通知） |
 | `…/filemanager/` | 内置文件管理器（独立进程） |
 | `…/provider/` | `FileProvider`、`FolderProvider`（文档提供者） |
@@ -323,7 +319,8 @@
 
 ## 性能与体验细节
 
-- **帧率 / 启动优化**：自动 G1GC 低停顿参数（默认开启）+ 请求最高刷新率（默认开启）；加载动画中使用 `graphicsLayer` 绘制阶段读值、避免逐帧重组；
+- **帧率 / 启动优化**：自动 G1GC 低停顿参数（默认开启，`G1HeapRegionSize` 按分配堆大小自适应 4M / 8M / 16M，小内存机追加直接内存上限）+ 请求最高刷新率（默认开启）；启动时补充 `-Djava.io.tmpdir`（应用缓存目录）、`-Dfile.encoding=UTF-8`，并为原生库设置 `MALLOC_ARENA_MAX=2`、`MESA_DISK_CACHE_SINGLE_FILE=1`；加载动画中使用 `graphicsLayer` 绘制阶段读值、避免逐帧重组；
+- **启动器更新**：统一为 Windows 端 PCL Clock 的签名更新链路——从 GitHub 仓库获取 `update-android.json` 并用内置公钥验签（ECDSA P-256，KeyId `pclclock-2026a`）→ 下载 APK（GitHub Releases 与 ghfast.top / gh-proxy.com / ghproxy.net / gh-proxy.org 镜像回退）→ 校验文件大小、SHA-256 与 APK 签名证书（PCL Clock 发布证书）→ 询问是否安装（是→跳系统安装；否→提示安装包仍在下载目录 `Download/Is Minecraft`）；
 - **GIF 播放优化**：原始像素解码 + 固定缓存键 + 自愈帧时钟；
 - **下载性能**：32 并发分段、连接测速择优、大文件流式写盘并定期 `fd.sync`；
 - **高速接收**：接收端 64KB 缓冲流式落盘，每 512KB 才上报一次进度，避免刷爆主线程消息队列；
@@ -341,10 +338,18 @@
 - CurseForge 官方接口需要 `x-api-key`，未配置时使用镜像源；
 - 皮肤插件同一时间只生效一个；插件升级必须 `versionCode` 递增；
 - 三端互联面向同一局域网内的设备，PC 端需 PCL Clock 配套；
-- 基岩版操作方案默认关闭，需在「设置 → 控制设置」手动开启。
 
 ---
 
+## 更新与网络供给
+
+- **更新清单**：<https://raw.githubusercontent.com/klnalortk/Is-Minecraft/main/update-android.json>（仓库 `klnalortk/Is-Minecraft` 的 `main` 分支）；
+- **清单校验**：带签名的 JSON（`updateProtocol = 2`，ECDSA P-256，`keyId = pclclock-2026a`），客户端内置更新公钥验签，签名不通过直接拒绝；
+- **安装包校验**：下载完成后校验 `fileSize`、`sha256`，并解析 APK 验证包名与签名证书（固定为 PCL Clock 发布证书 SHA-256 `f41609a7…4ef50e`）；
+- **网络回退**：清单直连失败时回退 jsDelivr CDN 与 ghfast.top / gh-proxy.com / ghproxy.net / gh-proxy.org 镜像；安装包在 GitHub Releases 直连失败时按同一组镜像前缀回退；
+- **安装包落点**：校验通过后复制到公共下载目录 `Download/Is Minecraft/`，再询问是否安装。
+
+---
 ## 基本信息
 
 | 项 | 值 |
@@ -366,7 +371,7 @@
 2. **PCL2 声明**：界面仅参照 Plain Craft Launcher 2 的版式与交互重新实现，未使用其源代码；`Zalith Launcher`、`Zalith Launcher 2`、`Plain Craft Launcher`、`PCL2` 等名称与标识归各自权利人所有，本项目仅在「基于谁 / 参考谁」的意义上提及，不代表任何关联或背书。
 3. **Minecraft 声明**：Minecraft 是 Mojang Studios / Microsoft 的商标。本项目与 Mojang、Microsoft 无关联、未获其背书；安装包不包含任何 Mojang 的游戏资产、不绕过正版验证，仅作为本地启动与管理工具。
 4. **与 PCL Clock 的关系**：PCL Clock 是 Windows 端的独立软件，本项目与其配合使用（三端互联、局域网互传等）体验更佳，但二者各自独立维护、互不隶属。
-5. **仓库现状**：本仓库目前仅包含本说明文档，**源代码与安装包尚未上传**；任何非官方渠道发布的安装包请谨慎对待。
+5. **仓库现状**：本仓库目前仅包含本说明文档与更新清单，**源代码与安装包尚未上传**；任何非官方渠道发布的安装包请谨慎对待。
 6. **第三方组件**：项目使用了大量开源组件（AndroidX、Kotlin、Coil、OkHttp、Ktor、MMKV、LWJGL、ANGLE、MobileGL、MobileGlues、SimpleFPEWrapper、NG-GL4ES、gl4es、Mesa、sora-editor、skinview3d 等），其版权与许可归各自作者所有，使用受各自许可证约束；完整清单见工程内 `docs/THIRD_PARTY.md`。
 7. **无担保**：本软件按「现状」提供，在适用法律允许的范围内不附带任何明示或默示担保；使用本软件产生的风险由使用者自行承担。
 
