@@ -1,0 +1,18 @@
+{
+  "name": "Is Minecraft",
+  "version": "1.27.0",
+  "updateCode": "00an",
+  "buildCode": "12700",
+  "updatetime": "2027-01-02T02:43:00+08:00",
+  "updateProtocol": "2",
+  "channel": "stable",
+  "arch": "arm64",
+  "minVersion": "1.0.0",
+  "fileName": "Is-Minecraft-1.27.0-arm64-v8a.apk",
+  "fileSize": 198018000,
+  "sha256": "1bc504ec0136e947bf4960ec501279f4631b5c16fafcbc381ab3757e8854cf65",
+  "downloadUrl": "https://github.com/klnalortk/Is-Minecraft/releases/download/v1.27.0/Is-Minecraft-1.27.0-arm64-v8a.apk",
+  "releaseNotes": "Is Minecraft 1.27.0\n- 复刻 PCL Clock 全局彩色渐变字体\n- 更新链路与 Windows 端统一：签名清单验签、APK 校验、安装询问\n- 启动游戏优化：自适应 G1 参数、临时目录与 UTF-8、原生库内存调优",
+  "keyId": "pclclock-2026a",
+  "signature": "hIKPVPR+bsc4iMzX0t9CvaUn3dXENAPkuQHWWb/dypeEAZ7+PbWPw4yNChLuAyw5+Z6Hbn2E3ZUQ0fWDx1bREQ=="
+}
