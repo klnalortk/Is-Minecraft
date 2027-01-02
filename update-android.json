@@ -1,18 +1,18 @@
 {
   "name": "Is Minecraft Launcher",
-  "version": "1.27.4",
-  "updateCode": "00aq",
-  "buildCode": "12704",
-  "updatetime": "2027-01-02T20:11:50+08:00",
+  "version": "1.27.5",
+  "updateCode": "00ar",
+  "buildCode": "12705",
+  "updatetime": "2027-01-02T21:40:17+08:00",
   "updateProtocol": "2",
   "channel": "stable",
   "arch": "arm64",
   "minVersion": "1.0.0",
-  "fileName": "Is-Minecraft-Launcher-1.27.4-arm64-v8a.apk",
-  "fileSize": 198121941,
-  "sha256": "26412d5b9fd5c2d475485dbc39e2ae5a601087fe2ec711ad9a94b2334c1b24ec",
-  "downloadUrl": "https://github.com/klnalortk/Is-Minecraft-Launcher/releases/download/v1.27.4/Is-Minecraft-Launcher-1.27.4-arm64-v8a.apk",
-  "releaseNotes": "Is Minecraft Launcher 1.27.4\n- 正式更名为「Is Minecraft Launcher」，并同步更新仓库链接与更新清单地址\n- 启动页账户面板贴顶排布，不再在头像上方留出大片空白\n- 全局文字改用彩色渐变字（白色文字保留原色），覆盖各设置页与弹窗\n- 崩溃 / 退出页改为与主界面一致的液态玻璃样式，标题栏不再是蓝色实底\n- 补全关于页、崩溃提示与更新校验中的品牌名，修复重复的 Launcher 文案",
+  "fileName": "Is-Minecraft-Launcher-1.27.5-arm64-v8a.apk",
+  "fileSize": 198123542,
+  "sha256": "ca5b7e2a65c401cd4b06740e7cb7604ec35ad9514ef1fd604c3dfbecbe0f5eb2",
+  "downloadUrl": "https://github.com/klnalortk/Is-Minecraft-Launcher/releases/download/v1.27.5/Is-Minecraft-Launcher-1.27.5-arm64-v8a.apk",
+  "releaseNotes": "Is Minecraft Launcher 1.27.5\n- 修复进入「设置 → 插件管理」后主题被清空、启动器整体退回蓝标题栏旧样式的问题，现在无皮肤插件时会自动回退内置液态玻璃主题\n- 退出页不再把 GL 驱动的调试告警（glGetTexLevelParameteriv 参数不被接受）当成疑似原因展示\n- 遇到渲染器与当前游戏版本的 GL 接口不兼容时，退出页会提示改用 MobileGlues 或 Kopper Zink\n- 包含 1.27.4 的账户区贴顶、全局彩色渐变字、崩溃页液态玻璃样式与品牌更名",
   "keyId": "pclclock-2026a",
-  "signature": "bppmqmWVx9tktildL4GrSuJMRLVGD+LGVoRjtDBa1QAOX6bjod9n9H62rDl97eoz0Yk75nZOjLzK78l5I65cKg=="
+  "signature": "sV4K6tlcs74I/Afx4qSvtWqkJSeUuDR0HfjJax6nYQ3aVyH8FRS8prCLDs4KBIrzmHkPJQT+cFgHtqzXyfDyJQ=="
 }
