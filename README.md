@@ -1,8 +1,8 @@
-# Is Minecraft
+# Is Minecraft Launcher
 
 > 该仓库与 PCL Clock 联动使用更佳。
 
-**Is Minecraft** 是一款面向 Android 设备的 **Minecraft: Java Edition** 启动器。
+**Is Minecraft Launcher** 是一款面向 Android 设备的 **Minecraft: Java Edition** 启动器。
 
 它以 **Zalith Launcher 2 / PojavLauncher** 的移动端 Java 启动方案为底座，界面按 **PCL2（Plain Craft Launcher 2）** 的版式与交互重新打造，叠加半透明液态玻璃外观；在此之上重做了下载、登录、三端互联与游戏内触控，并移植了 Windows 端 PCL Clock 的加载动画与视觉元素。
 
@@ -40,9 +40,9 @@
 | 一句话 | 说明 |
 |---|---|
 | 是什么 | Android 上的 Minecraft Java 版启动器 |
-| 长什么样 | PCL2 风格界面（顶栏胶囊页签 + 左栏列表 + 右侧卡片内容区）＋液态玻璃质感 |
+| 长什么样 | 定制风格界面（顶栏胶囊页签 + 左栏列表 + 右侧卡片内容区）＋液态玻璃质感 |
 | 怎么跑起来 | 内置 JVM / LWJGL / 图形桥接，在手机上运行 Java 版游戏 |
-| 差异化 | PCL2 界面的完整移植、三端互联局域网直传、仿手机版的触控操作方案、Windows 版加载动画移植 |
+| 差异化 | 定制界面与液态玻璃主题、三端互联局域网直传、仿手机版的触控操作方案、Windows 版加载动画移植 |
 | 和谁搭配 | Windows 端 **PCL Clock**（联动使用更佳） |
 
 ---
@@ -53,11 +53,11 @@
 
 - **版本与实例**：版本列表支持重命名、删除、重置版本配置；每个实例保存独立的版本设置（渲染器、内存、Java 参数、窗口大小等），并支持按版本隔离存档 / Mod。
 - **版本安装**：支持原版游戏，以及 Fabric / Quilt（fabriclike）、Forge / NeoForge（forgelike）、OptiFine、Cleanroom 等加载器的安装。
-- **实例面板**（按 PCL2 分栏）：概览、设置、存档、截图、Mod 管理、资源包、光影包、投影原理图、服务器、导出整合包。
+- **实例面板**：概览、设置、存档、截图、Mod 管理、资源包、光影包、投影原理图、服务器、导出整合包。
 - **启动流程**：启动时先进入准备与加载界面；游戏异常退出会进入崩溃页，给出「疑似原因（日志尾部）」与日志入口，而不是无声退出。
 - **启动日志**：默认主页会显示启动日志；游戏内可开启日志输出与「自动显示日志（直到游戏开始渲染）」。
 - **性能相关设置**：
-  - 「设置 → 启动 → 高级选项」提供 **「自动附加性能优化 JVM 参数（推荐）」**（默认开启）：当用户没有自行在 JVM 参数里写任何 `-XX:` 时，自动追加一套 G1GC 低暂停参数（`MaxGCPauseMillis=50` 等），减少游戏内 GC 卡顿；自己写了 `-XX:` 参数则以用户为准，不会叠加；
+  - 「设置 → 启动 → 高级选项」提供 **「自动附加性能优化 JVM 参数（推荐）」**（默认开启）：当用户没有自行在 JVM 参数里写任何 `-XX:` 时，自动追加一套面向手机的 G1GC 低暂停参数（`MaxGCPauseMillis=50`、`G1HeapRegionSize` 按堆自适应 4M/8M/16M）以及 **`-XX:+UseStringDeduplication`**（模组多时大量重复的注册名/语言键字符串只保留一份，压低堆占用）与 **GC 线程上限**（`ParallelGCThreads` 最多 4、`ConcGCThreads` 取一半，避免多核手机发热降频）；自己写了 `-XX:` 参数则以用户为准，不会叠加；
   - 渲染器设置中提供 **请求最高刷新率**（默认开启）：启动时把显示模式切到同分辨率下刷新率最高的档位，避免高刷屏被锁在 60Hz。
 
 ### 下载与安装
@@ -68,13 +68,13 @@
   - 游戏本体与各类加载器；
   - 资源平台：Mod、整合包、存档、资源包、光影包；
   - 平台支持 **Modrinth** 与 **CurseForge**（CurseForge 支持 MCIM 镜像；未配置 CurseForge API Key 时走镜像）。
-- **整合包**：本地导入、系统分享接入、安装前自定义版本名、失败自动清理不完整版本；实例面板支持导出整合包。
+- **整合包**：本地导入、系统分享 / 文件管理器直接打开接入（**ZIP / 7Z / RAR 自动识别并解压**；ZIP 兼容 Windows 反斜杠路径与 GBK 中文文件名；自动忽略 `__MACOSX` / 体积标记并识别外层包裹文件夹）、安装前自定义版本名、失败自动清理不完整版本；从外部打开 ZIP 时自动判断整合包 / 资源包 / 光影包；实例面板支持导出整合包。
 - **资源详情页**：支持多级页面栈（从资源详情进入「必要前置资源」，返回逐层退回）。
 
 ### 登录与账户
 
 - **离线账户**：无需联网即可使用。
-- **微软正版验证**：OAuth 设备码授权流程，可在应用内填写 Client ID；授权页用内置浏览器打开，失败时可一键交回系统浏览器；授权完成后自动收尾返回启动器。
+- **微软正版验证**：OAuth 2.0 设备码授权流程，**内置公开的微软公共客户端 ID，开箱即用**，不用再自己注册 Azure 应用或手填 ID；点「正版验证」自动获取设备码并复制到剪贴板，用系统浏览器 / 内置浏览器输码授权，回来后自动完成登录并保存账号；用户仍可在应用内覆盖成自己的 Client ID。
 - **第三方认证（外置登录）**：支持 authlib-injector 规范；新建账户时先选认证服务器（内置 LittleSkin 预设、用过的服务器会记住，也可手动输入地址）；只填站点首页时会自动尝试补 `/api/yggdrasil`；读取站点 `meta.serverName` / `meta.links.register` 显示站点名与注册链接。
 - **多账户与角色**：可保存多个账户并切换角色 / 皮肤；认证返回 403 时尝试一次会话恢复。
 - 登录态与设置由 MMKV 持久化。
@@ -92,7 +92,7 @@
 - **接收文件**：
   - 对端发来请求时弹窗询问「接收 / 拒绝 / 都收下」；「都收下」在 10 分钟内自动接收同一设备后续文件（批量传文件不用逐个点）；
   - 接收前校验本机剩余存储空间，空间不足直接拒收并记录原因；
-  - 接收先写入应用专属暂存目录，完成后发布到系统「下载/PCLClock」，可在传输记录里打开；
+  - 接收先写入应用专属暂存目录，完成后发布到系统「下载/Is Minecraft」，可在传输记录里打开；
   - 文件名做清洗（去路径分隔符、控制字符、长度截断），协议头有大小上限，避免异常数据；
   - 60 秒确认 / 读超时，避免对端掉线后一直挂起。
 - **传输记录**：记录每笔传输的发送方、大小、保存位置与成功 / 失败状态。
@@ -104,27 +104,27 @@
 
 ### 界面、主题与个性化
 
-- **PCL2 风格外壳**：顶栏 5 个胶囊页签（启动 / 下载 / 互联 / 设置 / 更多），左侧列表 + 右侧卡片内容区；圆形 / 圆角卡片、折叠卡片、提示条、搜索框、进度条等控件按 PCL2 样式实现。
+- **定制外壳**：顶栏 5 个胶囊页签（启动 / 下载 / 互联 / 设置 / 更多），左侧列表 + 右侧卡片内容区；圆形 / 圆角卡片、折叠卡片、提示条、搜索框、进度条等控件统一为 Is Minecraft Launcher 定制样式。
 - **更多**：帮助 / 百宝箱 / 反馈。
 - **设置**（9 个子页）：
-  - 游戏、联机、个性化、启动（PCL2 的四张原始设置页）；
+  - 游戏、联机、个性化、启动；
   - 控制设置（含操作方案、手势控制、虚拟鼠标、渲染器等）、手柄设置、Java 管理、控制管理、插件管理。
 - **个性化**：
-  - 主题与界面风格：「Is Minecraft 全透明液态玻璃」与「PCL2 原版（优化）」可切换（默认液态玻璃；装了皮肤插件时优先使用插件皮肤）；
+  - 主题与界面风格：「Is Minecraft Launcher 全透明液态玻璃」与「原版风格（优化）」可切换（默认液态玻璃；装了皮肤插件时优先使用插件皮肤）；
   - 背景图片、背景音乐、动态背景声音；
-  - 标题栏 Logo：默认 / 文本 / 图片 / 无，文本可自定义、可居左；
+  - 标题栏 Logo：默认（应用图标 + Is Minecraft Launcher 字标）/ 文本 / 图片 / 无，文本可自定义、可居左；
   - 功能隐藏：可隐藏顶部版块以及设置 / 更多的子页面；隐藏后连点左上角程序名可临时显示被隐藏入口（到期自动恢复隐藏）；
   - 界面缩放；
   - 主页设置（见下）。
-- **液态玻璃主题**：未装皮肤插件时默认应用——卡片、侧栏、顶栏、按钮、输入框使用玻璃表面（半透明、模糊、折射与方向性高光、边缘辉光），能透出底层背景图；保留 PCL2 的蓝色调色板与字体配色。
+- **液态玻璃主题**：未装皮肤插件时默认应用——卡片、侧栏、顶栏、按钮、输入框使用玻璃表面（半透明、模糊、折射与方向性高光、边缘辉光），能透出底层背景图；保留蓝色调色板与彩色渐变字体。
 - **彩色渐变字体**：复刻 Windows 端 PCL Clock 的全局文字渐变（玫红 #D61F8F → 紫 #6D3CF0 → 青蓝 #0891B2），应用内文字统一使用该渐变画刷。
 - **自定义主页**（替换启动页右侧整块内容，左边账户 / 版本面板不变）：
   - 五种模式：默认（提示条 +「你知道吗」+ 启动日志）、空白、预设、本地文件、联网；
-  - 预设主页包括：「你知道吗？」、Minecraft 新闻、简单主页、每日整合包推荐、Minecraft 皮肤推荐、OpenBMCLAPI 仪表盘 Lite、PCL 主页市场、PCL 新闻速报、PCL 新功能说明书、OpenMCIM 仪表盘、杂志主页、PCL GitHub 仪表盘、Minecraft 更新摘要等；
-  - 本地模式：选择本地 PCL 主页文件；
-  - 联网模式：填网页地址或 PCL 主页 XAML 地址；直接粘贴 GitHub 仓库地址时会自动在仓库根目录寻找 `.xaml` 主页文件并下载转换（找不到会给出明确错误页，而不是把 GitHub 网页塞进主页）；
-  - PCL 主页 XAML 会转换为 HTML 在内置 WebView 中渲染，透明 WebView 透出自定义背景；主页内的按钮与链接由启动器接管（`pclhome://` 事件拦截，外部链接交系统浏览器）。
-- **分享接入**：支持从文件管理器 / 分享面板导入整合包、Mod、键位布局、资源包、光影包（zip 有歧义时先选类型再选目标实例）；无法识别类型时弹出「无法识别文件」提示（带小酒狐插画）。
+  - 预设主页包括：「你知道吗？」、Minecraft 新闻、简单主页、每日整合包推荐、Minecraft 皮肤推荐、OpenBMCLAPI 仪表盘 Lite、主页市场、新闻速报、新功能说明书、OpenMCIM 仪表盘、杂志主页、GitHub 仪表盘、Minecraft 更新摘要等；
+  - 本地模式：选择本地主页文件；
+  - 联网模式：填网页地址或主页 XAML 地址；直接粘贴 GitHub 仓库地址时会自动在仓库根目录寻找 `.xaml` 主页文件并下载转换（找不到会给出明确错误页，而不是把 GitHub 网页塞进主页）；
+  - 主页 XAML 会转换为 HTML 在内置 WebView 中渲染，透明 WebView 透出自定义背景；主页内的按钮与链接由启动器接管（`pclhome://` 事件拦截，外部链接交系统浏览器）。
+- **分享接入**：支持从文件管理器 / 分享面板导入整合包、Mod、键位布局、资源包、光影包；外部打开时自动识别内容（ZIP 内带整合包清单直接按整合包处理，资源包 / 光影包再选目标实例）；大文件缓存改到后台线程并校验空间；无法识别类型时弹出「无法识别文件」提示（带小酒狐插画）。
 
 ### 加载动画与产品动画
 
@@ -227,12 +227,12 @@
 | 传输 | TCP 47822；请求头 `PCLCLOCK\|b64(发送者)\|b64(文件名)\|字节数\n`，随后按 64KB 块流式传输 |
 | 握手确认 | 接收端弹窗，用户点「接收」回 `OK`，拒绝 / 超时回 `NO`；60 秒内无响应判超时；同一发送者「都收下」后 10 分钟内自动放行 |
 | 安全与健壮性 | 文件名清洗（去路径分隔符 / 控制字符、限长）、协议头长度上限、接收前比对剩余存储空间、60 秒读超时 |
-| 落盘 | 先写应用专属暂存目录，完成后经 MediaStore 发布到系统「下载/PCLClock」；失败回退到应用私有下载目录 |
+| 落盘 | 先写应用专属暂存目录，完成后经 MediaStore 发布到系统「下载/Is Minecraft」；失败回退到应用私有下载目录 |
 
 ### 界面渲染与技术细节
 
 - 顶栏 / 左栏 / 内容区 / 弹窗全部为 Compose 自绘，液态玻璃通过 `graphicsLayer` / `RenderEffect` 模糊 + 半透明表面实现；
-- 自定义主页：PCL 主页 XAML → HTML 转换器 → `WebView.loadDataWithBaseURL` 渲染；内置 WebView 统一配置（JS、透明背景、清理网页白底、`pclhome://` 内部事件拦截、http(s) 交系统浏览器）；
+- 自定义主页：主页 XAML → HTML 转换器 → `WebView.loadDataWithBaseURL` 渲染；内置 WebView 统一配置（JS、透明背景、清理网页白底、`pclhome://` 内部事件拦截、http(s) 交系统浏览器）；
 - WebView 安全：`allowUniversalAccessFromFileURLs = false`，仅保留本地主页读取本地资源所需的 `allowFileAccessFromFileURLs`。
 
 ---
@@ -298,7 +298,7 @@
 - **任务系统**：所有耗时操作（下载、安装、导入、解压、校验）统一由 `TaskSystem` 调度，`Task` 暴露 `progress` / `stage` / `message` / `rateBytesPerSec` 等 `StateFlow`，界面与保活通知直接订阅；
 - **设置持久化**：`PclAppearance` / `PclSkinSettings` 等以 MMKV 存键值，变更后即时生效并 `persist()` 写入；
 - **状态与界面分离**：`PclRuntime` 承载运行时数据，页面只读状态、发事件；UI 字符串集中在 `PclStrings`；
-- **签名与标识**：`applicationId` 为 `com.pclclock.launcher`；内部 `launcher_name` 与存储目录标识不随显示名变化（显示名为 Is Minecraft），避免破坏用户数据。
+- **签名与标识**：`applicationId` 为 `com.isminecraft.launcher`（与旧版 PCL Clock 的 `com.pclclock.launcher` 区分，可同时安装、互不冲突）；桌面名称与显示名就是 **Is Minecraft Launcher**，不带任何前缀；内部 `launcher_name` 与存储目录标识不随显示名变化。
 
 ---
 
@@ -319,13 +319,15 @@
 
 ## 性能与体验细节
 
-- **帧率 / 启动优化**：自动 G1GC 低停顿参数（默认开启，`G1HeapRegionSize` 按分配堆大小自适应 4M / 8M / 16M，小内存机追加直接内存上限）+ 请求最高刷新率（默认开启）；启动时补充 `-Djava.io.tmpdir`（应用缓存目录）、`-Dfile.encoding=UTF-8`，并为原生库设置 `MALLOC_ARENA_MAX=2`、`MESA_DISK_CACHE_SINGLE_FILE=1`；加载动画中使用 `graphicsLayer` 绘制阶段读值、避免逐帧重组；
-- **启动器更新**：统一为 Windows 端 PCL Clock 的签名更新链路——从 GitHub 仓库获取 `update-android.json` 并用内置公钥验签（ECDSA P-256，KeyId `pclclock-2026a`）→ 下载 APK（GitHub Releases 与 ghfast.top / gh-proxy.com / ghproxy.net / gh-proxy.org 镜像回退）→ 校验文件大小、SHA-256 与 APK 签名证书（PCL Clock 发布证书）→ 询问是否安装（是→跳系统安装；否→提示安装包仍在下载目录 `Download/Is Minecraft`）；
+- **帧率 / 启动优化**：自动 G1GC 低停顿参数（默认开启，`G1HeapRegionSize` 按分配堆大小自适应 4M / 8M / 16M，小内存机追加直接内存上限）+ 模组减负（`-XX:+UseStringDeduplication` 字符串去重、`ParallelGCThreads` / `ConcGCThreads` 按 CPU 自适应封顶，减少小核争抢与发热降频）+ 请求最高刷新率（默认开启）；启动时补充 `-Djava.io.tmpdir`（应用缓存目录）、`-Dfile.encoding=UTF-8`，并为原生库设置 `MALLOC_ARENA_MAX=2`、`MESA_DISK_CACHE_SINGLE_FILE=1`；加载动画中使用 `graphicsLayer` 绘制阶段读值、避免逐帧重组；
+- **启动器更新**：统一为 Windows 端 PCL Clock 的签名更新链路——从 GitHub 仓库获取 `update-android.json` 并用内置公钥验签（ECDSA P-256，KeyId `pclclock-2026a`）→ 下载 APK（GitHub Releases 与 ghfast.top / gh-proxy.com / ghproxy.net / gh-proxy.org 镜像回退）→ 校验文件大小、SHA-256 与 APK 签名证书（Is Minecraft Launcher 发布证书）→ 询问是否安装（是→跳系统安装；否→提示安装包仍在下载目录 `Download/Is Minecraft`）；
 - **GIF 播放优化**：原始像素解码 + 固定缓存键 + 自愈帧时钟；
 - **下载性能**：32 并发分段、连接测速择优、大文件流式写盘并定期 `fd.sync`；
 - **高速接收**：接收端 64KB 缓冲流式落盘，每 512KB 才上报一次进度，避免刷爆主线程消息队列；
 - **低内存占用**：接收与发送均流式处理；整合包导入失败自动清理不完整版本；
 - **界面流畅**：页签切换 / 卡片展开使用 Compose 动画，滚动 / 懒加载列表；`PclLoading` 在 IO 线程做耗时工作，不阻塞主线程；
+- **品牌统一（1.27.3）**：标题栏改为应用图标 + Is Minecraft Launcher 字标，界面可见的设置、关于、主页预设、互联与更新提示文案中不再出现 PCL 字样；互联接收文件保存到「下载/Is Minecraft」，顶栏 Logo 设置里的「图片」未选图时回退为应用图标；
+- **品牌与体验更新（1.27.4）**：程序显示名改为 **Is Minecraft Launcher**，标题栏图标右侧显示同名文字，仓库同步改为 `Is-Minecraft-Launcher`；PCL2 界面内所有普通文本统一使用玫红 → 紫 → 青蓝的彩色渐变字（顶栏纯白页签与纯白前景文字保留白色以保证可读性）；启动页账户区改为贴顶排列，消除头像上方的大块突兀空白；退出 / 崩溃页复用主界面的主题初始化、壁纸与液态玻璃底片，标题栏与卡片按钮不再切回蓝标题栏旧样式；
 - **状态提示**：全局 `PclHintHost` 提示条 + 需要手动确认的 `PclNoticeDialog`（重要失败不再一闪而过）。
 
 ---
@@ -334,7 +336,8 @@
 
 - **仅支持 Android**（minSdk 26 / targetSdk 34）；iOS / 桌面端不在范围内；
 - 需要设备支持 OpenGL ES 3.0 及以上（不同渲染器要求不同，不支持时可切换渲染器或设备）；
-- 微软登录需要配置 OAuth Client ID（可在应用内填写；未配置时离线登录与外置登录仍可用）；
+- 微软正版登录已内置公开的公共客户端 ID，开箱即用；也支持在应用内覆盖成自己的 OAuth Client ID，离线登录与外置登录始终可用；
+- 微软正版登录使用内置公共客户端 ID 时，微软授权完成页显示的是该公共应用注册名「Prism Launcher」；如需显示「Is Minecraft Launcher」，需要在 Azure 注册自有应用（公共客户端流）并把 Application (client) ID 配置为登录 Client ID；
 - CurseForge 官方接口需要 `x-api-key`，未配置时使用镜像源；
 - 皮肤插件同一时间只生效一个；插件升级必须 `versionCode` 递增；
 - 三端互联面向同一局域网内的设备，PC 端需 PCL Clock 配套；
@@ -343,9 +346,9 @@
 
 ## 更新与网络供给
 
-- **更新清单**：<https://raw.githubusercontent.com/klnalortk/Is-Minecraft/main/update-android.json>（仓库 `klnalortk/Is-Minecraft` 的 `main` 分支）；
+- **更新清单**：<https://raw.githubusercontent.com/klnalortk/Is-Minecraft-Launcher/main/update-android.json>（仓库 `klnalortk/Is-Minecraft-Launcher` 的 `main` 分支）；
 - **清单校验**：带签名的 JSON（`updateProtocol = 2`，ECDSA P-256，`keyId = pclclock-2026a`），客户端内置更新公钥验签，签名不通过直接拒绝；
-- **安装包校验**：下载完成后校验 `fileSize`、`sha256`，并解析 APK 验证包名与签名证书（固定为 PCL Clock 发布证书 SHA-256 `f41609a7…4ef50e`）；
+- **安装包校验**：下载完成后校验 `fileSize`、`sha256`，并解析 APK 验证包名与签名证书（固定为 Is Minecraft Launcher 发布证书 SHA-256 `cdc36ca3…060c10`）；
 - **网络回退**：清单直连失败时回退 jsDelivr CDN 与 ghfast.top / gh-proxy.com / ghproxy.net / gh-proxy.org 镜像；安装包在 GitHub Releases 直连失败时按同一组镜像前缀回退；
 - **安装包落点**：校验通过后复制到公共下载目录 `Download/Is Minecraft/`，再询问是否安装。
 
@@ -354,14 +357,14 @@
 
 | 项 | 值 |
 |---|---|
-| 名称 | Is Minecraft |
+| 名称 | Is Minecraft Launcher |
 | 类型 | Android Minecraft: Java Edition 启动器 |
-| 当前版本 | 1.27.0（versionCode 12700） |
+| 当前版本 | 1.27.4（versionCode 12704） |
 | 平台 | Android 8.0+（minSdk 26），targetSdk 34 |
-| 应用包名 | `com.pclclock.launcher` |
+| 应用包名 | `com.isminecraft.launcher`（与旧版 PCL Clock 并存，不冲突） |
 | 构建环境 | Gradle 9.5、JDK 21、Android SDK 37（build-tools 37.0.0）、NDK 25 |
 | 许可证 | GNU GPLv3 |
-| 仓库 | <https://github.com/klnalortk/Is-Minecraft> |
+| 仓库 | <https://github.com/klnalortk/Is-Minecraft-Launcher> |
 
 ---
 
@@ -383,4 +386,4 @@
 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher)、
 [Plain Craft Launcher 2](https://github.com/Hex-Dragon/PCL2) 以及所有上游依赖与开源组件的作者。
 
-以及 Windows 端 **PCL Clock** —— 与 Is Minecraft 联动使用更佳。
+以及 Windows 端 **PCL Clock** —— 与 Is Minecraft Launcher 联动使用更佳。
